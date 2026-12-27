@@ -18,7 +18,7 @@ reqwest= {version="0.12",default-features=false,features= ["json", "stream", "na
 rusqlite= {version="0.37",features= ["bundled"] }
 sysinfo="0.37"
 pdf-extract="0.10"
-rfd="0.15"
+rfd="0.18"
 open="5"
 urlencoding="2"
 keyring= {version="3.6.3",features= ["windows-native"] }
