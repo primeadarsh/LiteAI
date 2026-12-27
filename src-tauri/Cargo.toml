@@ -24,7 +24,7 @@ urlencoding="2"
 keyring= {version="3.6.3",features= ["windows-native"] }
 webview2-com="0.39"
 windows-core="0.62"
-windows-sys= {version="0.61",features= ["Win32_Graphics_Gdi"] }
+windows-sys= {version="0.101",features= ["Win32_Graphics_Gdi"] }
 
 [profile.dev]
 debug=0
