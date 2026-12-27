@@ -1,0 +1,51 @@
+{
+  "productName": "LiteAI",
+  "version": "0.1.2-beta",
+  "identifier": "com.primeadarsh.liteai",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:5173",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "LiteAI",
+        "width": 1200,
+        "height": 780,
+        "minWidth": 640,
+        "minHeight": 340,
+        "decorations": false,
+        "center": true,
+        "dragDropEnabled": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; connect-src ipc: http://ipc.localhost; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'",
+      "capabilities": [
+        {
+          "identifier": "desktop",
+          "windows": ["main"],
+          "permissions": [
+            "core:default",
+            "core:window:allow-minimize",
+            "core:window:allow-toggle-maximize",
+            "core:window:allow-destroy",
+            "core:window:allow-close",
+            "core:window:allow-start-dragging",
+            "core:window:allow-set-size",
+            "core:window:allow-center"
+          ]
+        }
+      ]
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "publisher": "Adarsh Udayan",
+    "windows": { "wix": { "version": "0.1.2.1" } },
+    "icon": ["icons/icon.ico", "icons/icon.png"]
+  }
+}

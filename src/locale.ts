@@ -1,0 +1,26 @@
+const Malayalam: Record<string, string> = {
+  "New chat": "പുതിയ ചാറ്റ്",
+  Search: "തിരയുക",
+  Models: "മോഡലുകൾ",
+  Documents: "രേഖകൾ",
+  Performance: "പ്രകടനം",
+  Settings: "ക്രമീകരണങ്ങൾ",
+  Today: "ഇന്ന്",
+  Yesterday: "ഇന്നലെ",
+  Older: "പഴയവ",
+  Pinned: "പിൻ ചെയ്തവ",
+  "Previous 7 days": "കഴിഞ്ഞ 7 ദിവസം",
+  Connected: "ബന്ധിപ്പിച്ചു",
+  Disconnected: "ബന്ധമില്ല",
+  "What would you like to work on?": "എന്താണ് ചെയ്യാൻ ആഗ്രഹിക്കുന്നത്?",
+  "Ask anything...": "എന്തും ചോദിക്കാം...",
+  Explain: "വിശദീകരിക്കുക",
+  Code: "കോഡ്",
+  Summarize: "ചുരുക്കുക",
+  "Local AI · Private by default": "ലോക്കൽ AI · സ്വകാര്യതയ്ക്ക് മുൻഗണന",
+  "Explain in simple terms: ": "ലളിതമായി വിശദീകരിക്കുക: ",
+  "Help me code ": "കോഡ് എഴുതാൻ സഹായിക്കുക: ",
+  "Summarize this document.": "ഈ രേഖ ചുരുക്കുക.",
+};
+export const translate = (language: string, label: string) =>
+  language === "ml" ? (Malayalam[label] ?? label) : label;

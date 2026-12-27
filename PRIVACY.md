@@ -1,0 +1,9 @@
+# Local data and network use
+
+LiteAI has no account or analytics. Local inference requests go to 127.0.0.1 port 11434. The application trusts the local Ollama service and rejects recognized remote model markers. Verify your own engine configuration and model origin. Downloads ask Ollama to contact its registry. Offline mode blocks new downloads, cloud requests and browser links in the UI and backend. It does not cancel an already submitted request. Stop running tasks before switching modes.
+
+Optional cloud connections use HTTPS to OpenAI, Google Gemini or OpenRouter. Testing or saving a key sends it to the selected provider for validation. A saved secret is stored by Windows Credential Manager. Remove it in Settings → Cloud. Removing an app or clearing conversations does not guarantee deletion of OS credentials. Do not paste keys into chat. Cloud selection is session-only. Confirming a cloud request sends the prompt, assistant instructions and recent conversation context to that provider. Providers may retain data and charge fees. Document chats are blocked from cloud submission. Manually pasted material remains part of the prompt. LiteAI cannot control networking by independently started Ollama, WebView2, Windows, or other software.
+
+Chats, settings, prompts, benchmarks and document excerpts are stored unencrypted in %LOCALAPPDATA%\\com.primeadarsh.liteai\\liteai.db. Temporary chat skips chat persistence. Imported documents are indexed even from a temporary chat. OS paging, clipboard history, exports and provider logs can persist independently.
+
+Removing an index leaves excerpts already saved in chats. Clear chats separately in Settings. Back up or remove the data folder only with the app closed. Deletion is not a forensic wipe. Model files are managed separately by Ollama.

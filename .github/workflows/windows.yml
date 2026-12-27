@@ -1,0 +1,38 @@
+name: Windows
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: rustup update stable && rustup default stable && rustup component add rustfmt clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - run: npm run smoke
+        env:
+          BROWSER_PATH: C:\Program Files\Google\Chrome\Application\chrome.exe
+      - working-directory: src-tauri
+        run: cargo fmt --check && cargo clippy --locked --release && cargo test --locked --release
+      - run: npm run tauri -- build --bundles nsis,msi
+      - run: ./scripts/checksums.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LiteAI-Windows-x64
+          path: release/*
+          if-no-files-found: error
